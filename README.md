@@ -39,3 +39,14 @@ Runs a `node-cron` instance in the background to automatically re-scrape "Ongoin
 ```bash
 npm run schedule
 ```
+
+## Optional Python bridge smoke test
+
+The optional local bridge verifies Node.js-to-Python HTTP communication without
+changing the scraper's browser flow or contacting NovelUpdates.
+
+1. Start the mock service: `python tools/turnstile-bridge/mock_service.py`
+2. In another terminal, run: `npm run test:turnstile-bridge`
+
+See [tools/turnstile-bridge/README.md](tools/turnstile-bridge/README.md) for details.
+This mock does not solve challenges or produce Turnstile tokens.
