@@ -1,0 +1,5 @@
+progress.db
+proxies.txt
+.env
+logs/
+node_modules/

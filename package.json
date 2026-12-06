@@ -1,0 +1,27 @@
+{
+  "name": "nu-scraper",
+  "version": "1.0.0",
+  "description": "NovelUpdates scraper — SQLite staging → MongoDB Atlas upsert",
+  "type": "module",
+  "scripts": {
+    "index": "node src/indexScraper.js",
+    "detail": "node src/detailScraper.js",
+    "migrate": "node src/migrate.js",
+    "schedule": "node src/scheduler.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "better-sqlite3": "^9.0.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.0.0",
+    "https-proxy-agent": "^7.0.0",
+    "mongodb": "^6.0.0",
+    "node-cron": "^3.0.0",
+    "p-queue": "^8.0.0",
+    "puppeteer": "^25.1.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "socks-proxy-agent": "^8.0.0",
+    "winston": "^3.0.0"
+  }
+}
