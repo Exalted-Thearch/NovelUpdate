@@ -50,3 +50,26 @@ changing the scraper's browser flow or contacting NovelUpdates.
 
 See [tools/turnstile-bridge/README.md](tools/turnstile-bridge/README.md) for details.
 This mock does not solve challenges or produce Turnstile tokens.
+
+
+## Turnstile integration status
+
+The bridge is currently a **connectivity smoke test only**. It is not a CAPTCHA
+solver and is not called by `fetchPage()`, `indexScraper.js`, or
+`detailScraper.js`. Keep it that way unless a separately authorised,
+controlled test environment is available.
+
+The upstream [Theyka/Turnstile-Solver](https://github.com/Theyka/Turnstile-Solver)
+repository is licensed CC BY-NC 4.0. Its code is restricted to non-commercial
+use under that license, so do not vendor, modify, or deploy it for a commercial
+workflow without separate permission from the copyright holder. The project
+also uses browser automation to obtain challenge tokens; that is not a
+reliable or supported replacement for a site's normal access path.
+
+For testing a Turnstile integration on a site you control, use Cloudflare's
+official [dummy test sitekeys and secret keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/).
+They provide deterministic pass/fail behavior without attempting to solve a
+real challenge. Never use test credentials in production.
+
+The bridge should remain bound to localhost, should not expose an unauthenticated
+API on a public interface, and must not log or persist challenge tokens.
